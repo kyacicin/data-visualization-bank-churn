@@ -1,0 +1,304 @@
+{
+  "source": "https://synapseaisolutionsa.z13.web.core.windows.net/data/bankcustomerchurn/churn.csv",
+  "sha256": "3996cd1fa372e0db0cd9c0ebac35bbd4e8e3c65fb942bb010c826e7b1eeef0a0",
+  "n": 10000,
+  "anova": {
+    "groups": {
+      "One": {
+        "count": 5084,
+        "mean": 39.6731,
+        "std": 10.6596
+      },
+      "Three or four": {
+        "count": 326,
+        "mean": 43.6534,
+        "std": 10.1481
+      },
+      "Two": {
+        "count": 4590,
+        "mean": 37.7536,
+        "std": 10.1457
+      }
+    },
+    "f": 75.81276457126906,
+    "p": 2.0995551556887114e-33,
+    "df_between": 2,
+    "df_within": 9997,
+    "tukey": "       Multiple Comparison of Means - Tukey HSD, FWER=0.05       \n=================================================================\n    group1        group2    meandiff p-adj  lower   upper  reject\n-----------------------------------------------------------------\n          One Three or four   3.9803   0.0  2.5861  5.3744   True\n          One           Two  -1.9195   0.0 -2.4163 -1.4227   True\nThree or four           Two  -5.8998   0.0 -7.2985 -4.5011   True\n-----------------------------------------------------------------",
+    "r2": 0.01494049895792604
+  },
+  "chi_square": {
+    "table": {
+      "0": {
+        "0": 3547,
+        "1": 1302
+      },
+      "1": {
+        "0": 4416,
+        "1": 735
+      }
+    },
+    "chi2": 243.76039250232145,
+    "df": 1,
+    "p": 5.953852540364002e-55,
+    "exit_rate_by_activity": {
+      "0": 0.26850897092183956,
+      "1": 0.14269073966220153
+    }
+  },
+  "pearson": {
+    "r": 0.028308368327491673,
+    "p": 0.0046395428457426625,
+    "r_squared": 0.0008013637173649337,
+    "n": 10000,
+    "age_mean": 38.9218,
+    "balance_mean": 76485.889288
+  },
+  "moderator": {
+    "strata": {
+      "0": {
+        "n": 4849,
+        "r": 0.4662711330760581,
+        "p": 2.3563377902553573e-260,
+        "exit_rate": 0.26850897092183956
+      },
+      "1": {
+        "n": 5151,
+        "r": 0.17349802118458318,
+        "p": 4.274075234826423e-36,
+        "exit_rate": 0.14269073966220153
+      }
+    },
+    "fisher_z": 16.488711153956864,
+    "difference_p": 4.4228340749985495e-61
+  },
+  "writing": {
+    "sample_n": 10000,
+    "exit_count": 2037,
+    "balance_mean": 76485.889288,
+    "age_mean": 38.9218,
+    "fields": [
+      "Age",
+      "CreditScore",
+      "Tenure",
+      "Balance",
+      "NumOfProducts",
+      "IsActiveMember",
+      "EstimatedSalary",
+      "Exited",
+      "Gender",
+      "Geography"
+    ]
+  },
+  "simple_linear": {
+    "centered_age_mean": 2.523847797419876e-15,
+    "coefficients": {
+      "Intercept": 76485.88928800005,
+      "AgeCenter": 168.42117913625233
+    },
+    "pvalues": {
+      "Intercept": 0.0,
+      "AgeCenter": 0.0046395428457426426
+    },
+    "r2": 0.0008013637173651667,
+    "n": 10000
+  },
+  "multiple_linear": {
+    "coefficients": {
+      "Intercept": 60724.059111072864,
+      "C(Geography)[T.Germany]": 57551.18344870142,
+      "C(Geography)[T.Spain]": -288.8159224779471,
+      "AgeCenter": 56.59093239420463,
+      "CreditScore": 2.6621248905090478,
+      "Tenure": -258.81744768581984,
+      "EstimatedSalary": 0.009585241752219788
+    },
+    "pvalues": {
+      "Intercept": 1.356022856959958e-47,
+      "C(Geography)[T.Germany]": 0.0,
+      "C(Geography)[T.Spain]": 0.8370340371926358,
+      "AgeCenter": 0.29982035708376625,
+      "CreditScore": 0.6526692996044516,
+      "Tenure": 0.19046484453206017,
+      "EstimatedSalary": 0.3349810671466835
+    },
+    "r2": 0.16122067618717428,
+    "adjusted_r2": 0.1607170560587966,
+    "n": 10000,
+    "age_coefficients_by_model": {
+      "Age only": 168.42117913625233,
+      "Age plus CreditScore": 168.5716957807854,
+      "Age plus Tenure": 167.7091211497361,
+      "Age plus EstimatedSalary": 168.97822130496945,
+      "Age plus C(Geography)": 56.799595696622504
+    },
+    "diagnostics": {
+      "std_resid_abs_gt_3": 2,
+      "leverage_gt_2p_n": 219,
+      "max_leverage": 0.003259630674065737
+    }
+  },
+  "logistic": {
+    "coefficients": {
+      "Intercept": -0.3158091196531318,
+      "C(ProductGroup)[T.Three or four]": 2.899028764104266,
+      "C(ProductGroup)[T.Two]": -1.4236328658912716,
+      "Age10Center": 0.7167123728035747,
+      "CreditScore100": -0.06357827481093135,
+      "Tenure": -0.01809952821667551,
+      "Balance100k": 0.204250135841886,
+      "IsActiveMember": -1.1138984209190483
+    },
+    "pvalues": {
+      "Intercept": 0.12834702527306874,
+      "C(ProductGroup)[T.Three or four]": 2.3351680479736467e-63,
+      "C(ProductGroup)[T.Two]": 1.091842184983154e-91,
+      "Age10Center": 3.714080927236493e-154,
+      "CreditScore100": 0.03201414475953519,
+      "Tenure": 0.06746279664421394,
+      "Balance100k": 6.375525105331318e-05,
+      "IsActiveMember": 4.4772632284685235e-74
+    },
+    "odds_ratios": {
+      "Intercept": 0.7291986265709568,
+      "C(ProductGroup)[T.Three or four]": 18.156502556139632,
+      "C(ProductGroup)[T.Two]": 0.24083749539614724,
+      "Age10Center": 2.0476900906532496,
+      "CreditScore100": 0.9384006632913269,
+      "Tenure": 0.9820632844866782,
+      "Balance100k": 1.2266049329439017,
+      "IsActiveMember": 0.328276702542963
+    },
+    "odds_ratio_ci_lower": {
+      "Intercept": 0.485364847029266,
+      "C(ProductGroup)[T.Three or four]": 12.94704527893151,
+      "C(ProductGroup)[T.Two]": 0.20991970911947935,
+      "Age10Center": 1.941774267649123,
+      "CreditScore100": 0.8854203319966145,
+      "Tenure": 0.9631948704449195,
+      "Balance100k": 1.109745741798257,
+      "IsActiveMember": 0.2911830291608331
+    },
+    "odds_ratio_ci_upper": {
+      "Intercept": 1.095527705081015,
+      "C(ProductGroup)[T.Three or four]": 25.462070918030417,
+      "C(ProductGroup)[T.Two]": 0.2763089727590849,
+      "Age10Center": 2.159383187437105,
+      "CreditScore100": 0.9945511448555366,
+      "Tenure": 1.0013013195255742,
+      "Balance100k": 1.355769709090563,
+      "IsActiveMember": 0.3700957220723099
+    },
+    "unadjusted_age_or": 1.876574917534895,
+    "pseudo_r2": 0.2357591899148863,
+    "n": 10000
+  },
+  "tree": {
+    "train_n": 7500,
+    "test_n": 2500,
+    "auc": 0.8021839929979604,
+    "accuracy": 0.834,
+    "confusion": [
+      [
+        1973,
+        18
+      ],
+      [
+        397,
+        112
+      ]
+    ],
+    "feature_importance": {
+      "Age": 0.581587702827117,
+      "CreditScore": 0.0,
+      "Tenure": 0.0,
+      "Balance": 0.0,
+      "NumOfProducts": 0.2340546729919386,
+      "IsActiveMember": 0.18435762418094437,
+      "EstimatedSalary": 0.0
+    },
+    "rules": "|--- Age <= 42.50\n|   |--- NumOfProducts <= 2.50\n|   |   |--- NumOfProducts <= 1.50\n|   |   |   |--- class: 0\n|   |   |--- NumOfProducts >  1.50\n|   |   |   |--- class: 0\n|   |--- NumOfProducts >  2.50\n|   |   |--- class: 1\n|--- Age >  42.50\n|   |--- IsActiveMember <= 0.50\n|   |   |--- Age <= 50.50\n|   |   |   |--- class: 0\n|   |   |--- Age >  50.50\n|   |   |   |--- class: 1\n|   |--- IsActiveMember >  0.50\n|   |   |--- Age <= 62.50\n|   |   |   |--- class: 0\n|   |   |--- Age >  62.50\n|   |   |   |--- class: 0\n"
+  },
+  "forest": {
+    "train_n": 7500,
+    "test_n": 2500,
+    "auc": 0.8548887478920366,
+    "accuracy": 0.8624,
+    "confusion": [
+      [
+        1940,
+        51
+      ],
+      [
+        293,
+        216
+      ]
+    ],
+    "feature_importance": {
+      "Age": 0.45761499678734713,
+      "CreditScore": 0.023040286127717496,
+      "Tenure": 0.009608088333643766,
+      "Balance": 0.06065179439518293,
+      "NumOfProducts": 0.3276065243761056,
+      "IsActiveMember": 0.10104988398341085,
+      "EstimatedSalary": 0.02042842599659202
+    }
+  },
+  "lasso": {
+    "train_n": 7500,
+    "test_n": 2500,
+    "alpha": 819.9152936959817,
+    "coefficients": {
+      "Age": -0.0,
+      "CreditScore": 332.9265294058252,
+      "Tenure": -0.0,
+      "EstimatedSalary": 62.88421050390786,
+      "NumOfProducts": -17826.316703494107,
+      "IsActiveMember": 0.0,
+      "Exited": 5801.789160253267
+    },
+    "test_r2": 0.10383341453705286,
+    "test_mae": 51660.485958791876
+  },
+  "kmeans": {
+    "n": 10000,
+    "k": 3,
+    "inertias": {
+      "2": 41342.739508193,
+      "3": 36545.454956172645,
+      "4": 32577.71780137384,
+      "5": 29852.99132990434
+    },
+    "sizes": {
+      "0": 3185,
+      "1": 3095,
+      "2": 3720
+    },
+    "means": {
+      "0": {
+        "Age": 38.4286,
+        "CreditScore": 654.2995,
+        "Tenure": 2.4907,
+        "Balance": 120510.5576,
+        "EstimatedSalary": 97351.5576,
+        "Exited": 0.2317
+      },
+      "1": {
+        "Age": 40.0281,
+        "CreditScore": 647.9703,
+        "Tenure": 7.5373,
+        "Balance": 121491.2745,
+        "EstimatedSalary": 104237.8809,
+        "Exited": 0.2472
+      },
+      "2": {
+        "Age": 38.4237,
+        "CreditScore": 649.429,
+        "Tenure": 5.0718,
+        "Balance": 1348.7291,
+        "EstimatedSalary": 98984.2598,
+        "Exited": 0.1435
+      }
+    }
+  }
+}
